@@ -11,6 +11,7 @@ To answer this question, this project integrates two primary datasets:
 
 
 ### Data Sources and Citations
+#### 1. Stranding Records 
 * **Citation:** National Marine Fisheries Service, U.S. Department of Commerce (2025). *Marine Mammal Health and Stranding Response Database* [Data File]. Data received from the NOAA West Coast Region Marine Mammal Stranding Network on December 3rd, 2026.
 * **Acknowledgments:** Data were provided by the **West Coast Region Marine Mammal Stranding Network (WCR-MMSN)** and its participating network member and partner organizations represented in this dataset, including:
   * Aquarium of the Pacific
