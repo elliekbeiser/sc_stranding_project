@@ -49,3 +49,26 @@ To answer this question, this project integrates two primary datasets:
 
 ## AI Disclosure
 AI was used as a troubleshooting aid.
+
+## Dataset Details, Variables, & Data Issues
+
+### Variable Units & Key Fields
+* **NOAA WCR-MMSN Stranding Records (2000–2025):**
+  * **Access Circumstances:** This dataset is non-public and was obtained via an approved data request from the NOAA West Coast Region Marine Mammal Stranding Network (WCR-MMSN) because Level A stranding records contain sensitive location details and protected species metadata governed by NOAA data-sharing agreements.
+  * **Key Variables & Units:** `observation_date` (date, MM/DD/YYYY standardized to YYYY-MM-DD), `latitude` and `longitude` (decimal degrees), `common_name` (species common name, categorical), `county` / `city` (categorical), `sex` (categorical), `age_class` (categorical), `length` (`cm` / `in` — standardized to centimeters), and `weight` (`kg` / `lb` — standardized to kilograms).
+* **NOAA CoastWatch OISST v2.1 (`ncdcOisst21Agg`):**
+  * **Access:** Publicly accessible via [NOAA CoastWatch ERDDAP](https://noaa.gov).
+  * **Key Variables & Units:** `sst` (Sea Surface Temperature in degrees Celsius, `°C`), `anom` (SST anomaly relative to the 1971–2000 climatology in `°C`), `latitude` and `longitude` (0.25° grid in decimal degrees), and `time` (daily timestamps, UTC).
+
+### Data Issues & How Datasets Combine
+* **Schema & Formatting Challenges:** The 2000–2025 stranding extract arrived across two spreadsheets covering different historical periods with mismatched column names (`Field ID` vs. `Field Number`, `Date of Occurance` vs. `Observation Date`, `Location Details` vs. `Locality Detail`), mixed measurement units (`cm` vs. `in`, `kg` vs. `lb`), and text placeholders (`"NA"`, `"N/A"`, `"Unknown"`, `"CBD"`).
+* **Combining Datasets:** After standardizing column names, dates, units, and coordinates across both stranding sheets into a single longitudinal table (`strandings_2000_2025`), records will be spatially and temporally joined to the nearest 0.25° NOAA OISST grid cell and date/month to evaluate stranding rates against local SST anomalies.
+
+## Repository Structure & Reproducibility
+To reproduce this analysis (note: raw WCR-MMSN CSV files are excluded from this public repository per NOAA data-sharing terms, though all cleaning and analysis code is fully reproducible with authorized access to the raw files):
+
+1. **`scripts/01_data_cleaning.R`**: Loads both raw stranding spreadsheets, verifies `Field Number` and `Field ID` equivalence, standardizes column names, dates, missing-value placeholders, and measurement units, and outputs a unified 2000–2025 cleaned dataset.
+2. **`scripts/02_eda.R`**: Generates initial exploratory visualizations and summary statistics (annual and seasonal stranding counts, top stranded species, and spatial distributions) and exports figures to `results/`.
+3. **`results/`**: Contains generated summary tables and exploratory figures referenced in the project.
+
+**Required R Packages:** `tidyverse`, `janitor`, `lubridate`, `ggplot2`.
