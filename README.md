@@ -2,7 +2,7 @@
 This is my capstone project investigating marine mammal strandings
 
 ## Research Question
-** How have sea surface temperature (SST) anomalies influenced the frequency, seasonality, and geographic distribution of marine mammal strandings in Southern California between 2000 and 2025?
+How have sea surface temperature (SST) anomalies influenced the frequency, seasonality, and geographic distribution of marine mammal strandings in Southern California between 2000 and 2025?
 
 ## Project Overview and Methodology
 To answer this question, this project integrates two primary datasets:
